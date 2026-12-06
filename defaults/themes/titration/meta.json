@@ -1,0 +1,10 @@
+{
+  "id": "titration",
+  "name": "titration",
+  "desc": "Charcoal with muted indigo accents",
+  "swatchBg": "#1a1a1a",
+  "swatchAccent": "#b3b8da",
+  "source": "editor",
+  "detected": "editor",
+  "user": true
+}
