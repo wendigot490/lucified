@@ -639,7 +639,7 @@ Item {
         }
 
         Behavior on color {
-            enabled: (pill.hostWindow ? pill.hostWindow.laidOut : false) && !Theme.paletteSwap
+            enabled: pill.hostWindow ? pill.hostWindow.laidOut : false
 
             ColorAnimation {
                 duration: Theme.barMs(260)

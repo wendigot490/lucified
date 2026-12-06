@@ -118,15 +118,44 @@ Item {
                 onClicked: Chrono.swLap()
             }
 
-            PlayButton {
+            Rectangle {
                 width: Theme.dp(76)
                 height: Theme.dp(58)
-                playing: Chrono.swRunning
-                heldRadius: Theme.dp(16)
+                radius: swArea.pressed ? Theme.dp(16) : Theme.dp(29)
                 color: Chrono.swRunning ? Theme.secondaryContainer : Theme.primary
-                glyphColor: Chrono.swRunning ? Theme.fgSecondaryContainer : Theme.fgPrimary
-                glyphSize: Theme.dp(30)
-                onClicked: Chrono.swToggle()
+
+                Behavior on radius {
+                    NumberAnimation {
+                        duration: Theme.durFastSpatial
+                        easing.type: Easing.Bezier
+                        easing.bezierCurve: Theme.curveDefaultSpatial
+                    }
+
+                }
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.durDefaultEffects
+                    }
+
+                }
+
+                Icon {
+                    anchors.centerIn: parent
+                    name: Chrono.swRunning ? "pause" : "play_arrow"
+                    size: Theme.dp(30)
+                    fill: 1
+                    color: Chrono.swRunning ? Theme.fgSecondaryContainer : Theme.fgPrimary
+                }
+
+                StateLayer {
+                    id: swArea
+
+                    radius: parent.radius
+                    tint: Theme.fgPrimary
+                    onClicked: Chrono.swToggle()
+                }
+
             }
 
             Button {

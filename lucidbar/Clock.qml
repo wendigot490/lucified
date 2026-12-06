@@ -310,13 +310,13 @@ BarPill {
                         id: timeRow
 
                         anchors.horizontalCenter: parent.horizontalCenter
-                        spacing: 0
+                        spacing: 4
 
                         LText {
                             id: hourText
 
                             role: "labelLarge"
-                            size: Theme.barFs(root.stacked ? 12 : 13.5)
+                            size: Theme.barFs(root.stacked ? 13 : 13.5)
                             weight: 700
                             rounded: 100
                             tabular: true
@@ -326,19 +326,25 @@ BarPill {
 
                         LText {
                             role: "labelLarge"
-                            size: Theme.barFs(root.stacked ? 12 : 13.5)
+                            size: Theme.barFs(root.stacked ? 13 : 13.5)
                             weight: 700
                             rounded: 100
                             color: root.timeInk
                             text: ":"
-                            // a step, not a fade: any animation here redraws the whole bar
-                            // window every frame, half of every second (#141)
                             opacity: root.now.getSeconds() % 2 === 0 || Prefs.clockShowSeconds ? 1 : 0.35
+
+                            Behavior on opacity {
+                                NumberAnimation {
+                                    duration: Theme.barMs(400)
+                                }
+
+                            }
+
                         }
 
                         LText {
                             role: "labelLarge"
-                            size: Theme.barFs(root.stacked ? 12 : 13.5)
+                            size: Theme.barFs(root.stacked ? 13 : 13.5)
                             weight: 700
                             rounded: 100
                             tabular: true
@@ -351,8 +357,8 @@ BarPill {
                             anchors.baseline: hourText.baseline
                             leftPadding: Theme.barDp(2)
                             role: "labelMedium"
-                            size: Theme.barType("labelMedium")
-                            weight: 600
+                            size: Theme.barFs(root.stacked ? 13 : 13.5)
+                            weight: 700
                             tabular: true
                             color: Theme.alpha(root.timeInk, 0.7)
                             text: String(root.now.getSeconds()).padStart(2, "0")
@@ -382,7 +388,7 @@ BarPill {
                             visible: root.dayText !== ""
                             anchors.verticalCenter: parent.verticalCenter
                             role: "labelMedium"
-                            size: Theme.barFs(10)
+                            size: Theme.barFs(13)
                             weight: 700
                             color: Theme.subtext
                             text: root.dayText
@@ -391,7 +397,7 @@ BarPill {
                         LText {
                             anchors.verticalCenter: parent.verticalCenter
                             role: "labelMedium"
-                            size: Theme.barFs(10)
+                            size: Theme.barFs(13)
                             weight: 700
                             color: Theme.accent
                             text: root.dayDateText
@@ -422,7 +428,7 @@ BarPill {
                     visible: root.dayText !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     role: "labelLarge"
-                    size: Theme.barFs(12.5)
+                    size: Theme.barFs(13)
                     weight: 700
                     color: Theme.subtext
                     text: root.dayText
@@ -431,7 +437,7 @@ BarPill {
                 LText {
                     anchors.verticalCenter: parent.verticalCenter
                     role: "labelLarge"
-                    size: Theme.barFs(12.5)
+                    size: Theme.barFs(13)
                     weight: 700
                     color: Theme.accent
                     text: root.dayDateText

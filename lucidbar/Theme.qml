@@ -16,15 +16,8 @@ Singleton {
     readonly property int recolourMs: pf.motionScale > 0 ? 1000 : 0
     property int _recolourHolds: 0
     property bool recolourPending: false
-    // true from the moment a held swap lands until its colours are all in:
-    // every colour Behavior sits it out, so PaletteFade's capture after the swap
-    // holds the new colours already rather than ones still on their way
-    property bool paletteSwap: false
-    property bool _fading: false
 
     signal recolourRequested()
-    // the new palette's colours are in place and not yet drawn
-    signal paletteSwapped()
     signal recoloured()
 
     function holdRecolour() {
@@ -45,26 +38,16 @@ Singleton {
         root.recolourPending = true;
         root._recolourHolds = 0;
         root.recolourRequested();
-        // a window fading across the swap holds it, synchronously, above
-        root._fading = root._recolourHolds > 0;
         if (root._recolourHolds <= 0)
             root._commitRecolour();
         else
             recolourTimeout.restart();
     }
 
-    function _swapped() {
-        root.paletteSwap = false;
-        root._fading = false;
-        root.recoloured();
-    }
-
     function _commitRecolour() {
         recolourTimeout.stop();
         root.recolourPending = false;
         root._recolourHolds = 0;
-        // set before the colours move, so no Behavior reads it late
-        root.paletteSwap = root._fading;
         paletteFile.reload();
     }
     // read off the palette, never off the pref: whatever is in the cache decides,
@@ -693,14 +676,12 @@ Singleton {
         onLoaded: {
             const first = !root.paletteLoaded;
             root.paletteLoaded = true;
-            if (!first) {
-                root.paletteSwapped();
-                Qt.callLater(root._swapped);
-            }
+            if (!first)
+                Qt.callLater(root.recoloured);
         }
         onLoadFailed: {
             root.paletteLoaded = true;
-            Qt.callLater(root._swapped);
+            Qt.callLater(root.recoloured);
         }
 
         adapter: JsonAdapter {
@@ -773,7 +754,7 @@ Singleton {
             property real fontScale: 1
             property real uiScale: 1
             property real cornerScale: 1
-            property real barContentScale: 1.05
+            property real barContentScale: 1
         }
 
     }

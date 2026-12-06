@@ -192,7 +192,8 @@ BarPill {
     readonly property var battery: UPower.displayDevice
     readonly property bool batteryPresent: battery ? battery.isPresent : false
     readonly property int batteryPercent: batteryPresent ? Math.round(battery.percentage * 100) : 0
-    readonly property bool batteryCharging: root.batteryPresent && !UPower.onBattery
+    // readonly property bool batteryCharging: root.batteryPresent && !UPower.onBattery
+    readonly property bool isPluggedIn: root.batteryPresent && (!UPower.onBattery || (root.battery && root.battery.state !== UPowerDeviceState.Discharging))
     readonly property bool dndOn: Notifs.dnd
     readonly property var btAdapter: Bluetooth.defaultAdapter
     readonly property bool btEnabled: btAdapter ? btAdapter.enabled : false
@@ -634,7 +635,7 @@ BarPill {
     Timer {
         id: statsTimer
 
-        interval: 2000
+        interval: 5000
         repeat: true
         running: false
         triggeredOnStart: true
@@ -1918,7 +1919,7 @@ BarPill {
                 visible: root.btEnabled && root.barItems.indexOf("bluetooth") !== -1
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.btGlyph
-                size: Theme.barDp(16)
+                size: Theme.barDp(17)
                 color: btPanel.connectedDevices.length > 0 ? Theme.accent : Theme.subtext
             }
 
@@ -1943,7 +1944,7 @@ BarPill {
                     role: "labelMedium"
                     size: Theme.barType("labelMedium")
                     weight: 620
-                    text: root.volumePercent
+                    text: root.volumePercent + "%"
                     color: Theme.text
                 }
 
@@ -1960,16 +1961,73 @@ BarPill {
                 color: root.micMuted ? Theme.error : Theme.subtext
             }
 
-            BatteryPill {
-                id: batteryRow
+              Row {
+    id: batteryRow
 
-                visible: root.batteryPresent && root.barItems.indexOf("battery") !== -1
-                anchors.verticalCenter: parent.verticalCenter
-                percent: root.batteryPercent
-                charging: root.batteryCharging
-                content: Theme.barContent
+    visible: root.batteryPresent && root.barItems.indexOf("battery") !== -1
+    anchors.verticalCenter: parent.verticalCenter
+    spacing: Theme.barDp(6)
+
+    // 1. CLEAN VECTOR BATTERY ICON (Outline + Fill Bar + Nub | NO text inside)
+    Item {
+        id: batteryIcon
+
+        anchors.verticalCenter: parent.verticalCenter
+        width: body.width + 4
+        height: 15
+
+        // Outer Battery Outline (20x15px)
+        Rectangle {
+            id: body
+
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            width: 20
+            height: 12
+            radius: 4
+            color: "transparent"
+            border.width: 1.5
+            border.color: root.batteryPercent <= 20 ? Theme.error : Theme.text
+
+            // Dynamic Inner Battery Fill Bar
+            Rectangle {
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.margins: 1.5
+                width: Math.max(0, (parent.width - 3) * (root.batteryPercent / 100))
+                radius: 2
+                color: root.batteryPercent <= 20 ? Theme.error : Theme.text
+
+                Behavior on width {
+                    NumberAnimation { duration: Theme.barMs(300) }
+                }
             }
+        }
 
+        // Battery Positive Terminal Nub (Right edge)
+        Rectangle {
+            anchors.left: body.right
+            anchors.leftMargin: 1
+            anchors.verticalCenter: parent.verticalCenter
+            width: 2
+            height: 7
+            radius: 1
+            color: root.batteryPercent <= 20 ? Theme.error : Theme.text
+        }
+    }
+
+    // 2. PERCENTAGE NUMBER SEPARATED TO THE RIGHT
+    LText {
+        anchors.verticalCenter: parent.verticalCenter
+        role: "labelMedium"
+        size: Theme.barType("labelMedium")
+        weight: 620
+        text: root.batteryPercent + "%"
+        color: Theme.text
+    }
+}
+                
         },
         MouseArea {
             id: tipHover

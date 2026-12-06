@@ -168,8 +168,6 @@ Item {
                 color: root.discovering ? Theme.withBlur(Theme.secondaryContainer) : Theme.withBlur(Theme.surfaceHigh)
 
                 Behavior on color {
-                    enabled: !Theme.paletteSwap
-
                     ColorAnimation {
                         duration: Theme.durDefaultEffects
                     }
@@ -490,8 +488,6 @@ Item {
                         color: devItem.isConnected ? Theme.primary : Theme.alpha(Theme.text, 0.08)
 
                         Behavior on color {
-                            enabled: !Theme.paletteSwap
-
                             ColorAnimation {
                                 duration: Theme.barMs(150)
                             }
@@ -647,8 +643,6 @@ Item {
             }
 
             Behavior on color {
-                enabled: !Theme.paletteSwap
-
                 ColorAnimation {
                     duration: Theme.barMs(150)
                 }
@@ -733,8 +727,6 @@ Item {
                         }
 
                         Behavior on color {
-                            enabled: !Theme.paletteSwap
-
                             ColorAnimation {
                                 duration: Theme.barMs(120)
                             }
@@ -786,8 +778,6 @@ Item {
                         }
 
                         Behavior on color {
-                            enabled: !Theme.paletteSwap
-
                             ColorAnimation {
                                 duration: Theme.barMs(120)
                             }
@@ -861,8 +851,6 @@ Item {
                             }
 
                             Behavior on color {
-                                enabled: !Theme.paletteSwap
-
                                 ColorAnimation {
                                     duration: Theme.barMs(120)
                                 }
@@ -910,8 +898,6 @@ Item {
                             }
 
                             Behavior on color {
-                                enabled: !Theme.paletteSwap
-
                                 ColorAnimation {
                                     duration: Theme.barMs(120)
                                 }
@@ -958,8 +944,6 @@ Item {
                             }
 
                             Behavior on color {
-                                enabled: !Theme.paletteSwap
-
                                 ColorAnimation {
                                     duration: Theme.barMs(120)
                                 }
@@ -1088,8 +1072,6 @@ Item {
                     }
 
                     Behavior on border.color {
-                        enabled: !Theme.paletteSwap
-
                         ColorAnimation {
                             duration: Theme.barMs(150)
                         }

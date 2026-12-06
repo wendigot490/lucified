@@ -16,7 +16,7 @@ BarPill {
     property string chosen: ""
     // from the toplevels themselves, as the active window module reads them: a
     // window's ipc record is only filled in on a refresh, so it can be missing
-    readonly property var windows: Monitors.windows.filter((t) => {
+    readonly property var windows: Hyprland.toplevels.values.filter((t) => {
         return !!t && root.classOf(t) !== "";
     })
     // about half the bar's height, leaving room under it for the running dot,
@@ -433,8 +433,6 @@ BarPill {
         }
 
         Behavior on color {
-            enabled: !Theme.paletteSwap
-
             ColorAnimation {
                 duration: Theme.durShort
             }
@@ -645,8 +643,6 @@ BarPill {
                                 }
 
                                 Behavior on color {
-                                    enabled: !Theme.paletteSwap
-
                                     ColorAnimation {
                                         duration: Theme.durShort
                                     }
