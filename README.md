@@ -2,7 +2,7 @@
 
 <img src="assets/logo.svg" width="96" alt="Lucid">
 
-# Lucid
+# Lucified
 
 ### Lucid is an ecosystem.
 
