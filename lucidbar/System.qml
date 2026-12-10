@@ -1932,7 +1932,8 @@ BarPill {
 
                 Icon {
                     anchors.verticalCenter: parent.verticalCenter
-                    name: root.volumeIcon(root.volumePercent, root.volMuted)
+                    // name: root.volumeIcon(root.volumePercent, root.volMuted)
+                    name: (root.volMuted || root.volumePercent <= 0) ? "volume_off" : "volume_up"
                     size: Theme.barDp(17)
                     fill: 1
                     color: root.volMuted ? Theme.error : Theme.text
@@ -1948,6 +1949,30 @@ BarPill {
                     color: Theme.text
                 }
 
+            }
+
+            Row {
+                id: brightnessIndicator
+
+                visible: root.maxBrightness > 0
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Theme.barDp(3)
+
+                Icon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "brightness_high"
+                    size: Theme.barDp(17)
+                    color: Theme.text
+                }
+
+                LText {
+                    anchors.verticalCenter: parent.verticalCenter
+                    role: "labelMedium"
+                    size: Theme.barType("labelMedium")
+                    weight: 620
+                    text: root.brightnessPercent + " %"
+                    color: Theme.text
+                }
             }
 
             Icon {
